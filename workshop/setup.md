@@ -9,7 +9,7 @@ Please complete these checks before attending _Give Your Python Project Some Spa
 - VS Code with the Python and Jupyter extensions installed
 - uv, installed and available from your terminal
 - An internet connection
-- The workshop starter files (link to follow)
+- The workshop starter files (link to follow) *TODO*
 
 ## 1. Check your Python
 

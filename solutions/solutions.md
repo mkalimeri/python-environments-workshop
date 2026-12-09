@@ -4,13 +4,13 @@
 
 Use these solutions **after attempting the exercises** or when you want to finish them at your own pace. The exercise files contain the full instructions; this page shows the expected observations, answers to the checkpoint questions, and why they matter.
 
-Your Python versions, executable paths, available kernels, and installed package versions may differ from the examples. **A different path is not automatically wrong.** Pay attention to *which environment* it points into.
+Your Python versions, executable paths, available kernels, and installed package versions may differ from the examples. **A different path is not automatically wrong.** Pay attention to _which environment_ it points into.
 
 ## Exercise 1 — Python virtual environments
 
 ### Part 1 — Find and isolate your Python
 
-[Return to Part 1 instructions](../01-venv-basics/01-find-and-isolate.md)
+[Return to Part 1 instructions](../workshop/01-venv-basics/01-find-and-isolate.md)
 
 #### Before starting — Which Python are you using?
 
@@ -45,7 +45,7 @@ ModuleNotFoundError: No module named 'emoji'
 
 **This error is not guaranteed.** If `emoji` is already available in the chosen Python environment, the application may run successfully. In both cases, record the executable reported by `inspect_environment.py` for comparison later.
 
-**Why:** An import error means the *currently running interpreter* cannot import the package. It does not prove that the package is absent from every Python environment on the computer.
+**Why:** An import error means the _currently running interpreter_ cannot import the package. It does not prove that the package is absent from every Python environment on the computer.
 
 #### Steps 3–4 — Create, activate and inspect `.venv`
 
@@ -73,7 +73,7 @@ python -m pip install --upgrade pip
 python app.py
 ```
 
-**Expected observations:** `sys.executable` now points inside the project's `.venv` directory. The Python version normally stays the same as the interpreter used to create the environment, but the executable *location* changes. `app.py` will commonly still fail because creating and activating the environment does not automatically install `emoji`.
+**Expected observations:** `sys.executable` now points inside the project's `.venv` directory. The Python version normally stays the same as the interpreter used to create the environment, but the executable _location_ changes. `app.py` will commonly still fail because creating and activating the environment does not automatically install `emoji`.
 
 **Checkpoint answer:** Creating an environment, activating it, and installing application dependencies are three separate actions. Updating pip does not upgrade the Python interpreter.
 
@@ -108,7 +108,7 @@ Record the actual installed `emoji` version. You will need it in Part 2.
 
 ### Part 2 — Recreate and recover
 
-[Return to Part 2 instructions](../01-venv-basics/02-recreate-and-recover.md)
+[Return to Part 2 instructions](../workshop/01-venv-basics/02-recreate-and-recover.md)
 
 #### Step 7 — Declare the dependency
 
@@ -126,7 +126,7 @@ Your version may be different. The important part is recording the observed vers
 
 The full instructions show how to deactivate, delete, recreate and activate `.venv`. **Before deleting anything, check that your terminal is inside `01-venv-basics` and that the target is exactly its `.venv` directory.** Recreate it with the same supported Python interpreter you used in Part 1.
 
-After activating the *new* environment, you typically see the same missing-package error again:
+After activating the _new_ environment, you typically see the same missing-package error again:
 
 ```bash
 python app.py
@@ -151,7 +151,7 @@ Run `inspect_environment.py` with that same outside-environment interpreter. Its
 
 **Diagnosis:** We did not uninstall `emoji` when we deactivated `.venv`. We changed which Python runs the program. The outside interpreter might not have `emoji` installed.
 
-**Important alternative:** If the outside interpreter *does* have `emoji`, the program may still run. The path comparison demonstrates the change even without an import failure.
+**Important alternative:** If the outside interpreter _does_ have `emoji`, the program may still run. The path comparison demonstrates the change even without an import failure.
 
 Activate `.venv` again:
 
@@ -184,16 +184,16 @@ python app.py
 
 **Two similar errors, two different fixes:**
 
-| Situation | What to investigate | Appropriate fix |
-|---|---|---|
-| New `.venv`, package not installed | Correct interpreter, missing dependency | Install from `requirements.txt` |
-| Package installed in `.venv`, code runs elsewhere | Wrong interpreter selected | Select or activate `.venv` |
+| Situation                                         | What to investigate                     | Appropriate fix                 |
+| ------------------------------------------------- | --------------------------------------- | ------------------------------- |
+| New `.venv`, package not installed                | Correct interpreter, missing dependency | Install from `requirements.txt` |
+| Package installed in `.venv`, code runs elsewhere | Wrong interpreter selected              | Select or activate `.venv`      |
 
 ---
 
 ### Part 3 — VS Code and Jupyter
 
-[Return to Part 3 instructions](../01-venv-basics/03-vscode-and-jupyter.md)
+[Return to Part 3 instructions](../workshop/01-venv-basics/01-venv-basics/03-vscode-and-jupyter.md)
 
 #### VS Code — Select the interpreter
 
@@ -231,7 +231,7 @@ If another kernel is not available on your computer, use the instructor's mismat
 
 ## Exercise 2 — uv
 
-[Return to uv instructions](../02-uv/README.md)
+[Return to uv instructions](../workshop/02-uv/README.md)
 
 ### Section 1 — Explore the project
 
@@ -287,12 +287,12 @@ uv run python app.py
 
 ### Section 6 — Compare the two approaches
 
-| In Exercise 1, you… | With uv, you… |
-|---|---|
-| Created `.venv` with Python's `venv` module | Used `uv sync` to create or update `.venv` |
-| Installed dependencies using pip | Used `uv sync` to install or synchronize dependencies |
+| In Exercise 1, you…                                 | With uv, you…                                                              |
+| --------------------------------------------------- | -------------------------------------------------------------------------- |
+| Created `.venv` with Python's `venv` module         | Used `uv sync` to create or update `.venv`                                 |
+| Installed dependencies using pip                    | Used `uv sync` to install or synchronize dependencies                      |
 | Recorded the required package in `requirements.txt` | Used `pyproject.toml` for requirements and `uv.lock` for resolved versions |
-| Activated the environment before running `python` | Used `uv run` to run in the managed environment |
+| Activated the environment before running `python`   | Used `uv run` to run in the managed environment                            |
 
 **Checkpoint answers:**
 
